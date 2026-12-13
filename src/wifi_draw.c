@@ -87,6 +87,21 @@ static void fill(WifiUi *ui, unsigned long colour,
                    x, y, (unsigned int)width, (unsigned int)height);
 }
 
+static void draw_client_frame(WifiUi *ui) {
+    fill(ui, ui->style.panel_edge, 0, 0, ui->width, 1);
+    fill(ui, ui->style.panel_edge, 0, 0, 1, ui->height);
+    fill(ui, ui->style.field, 0, ui->height - 1, ui->width, 1);
+    fill(ui, ui->style.field, ui->width - 1, 0, 1, ui->height);
+    if (ui->width > 3 && ui->height > 3) {
+        fill(ui, ui->style.field, 1, 1, ui->width - 2, 1);
+        fill(ui, ui->style.field, 1, 1, 1, ui->height - 2);
+        fill(ui, ui->style.panel_edge, 1, ui->height - 2,
+             ui->width - 2, 1);
+        fill(ui, ui->style.panel_edge, ui->width - 2, 1,
+             1, ui->height - 2);
+    }
+}
+
 static void outline(WifiUi *ui, unsigned long colour,
                     int x, int y, int width, int height) {
     XSetForeground(ui->display, ui->gc, colour);
@@ -537,6 +552,14 @@ void wifi_draw(WifiUi *ui) {
     }
 
     draw_help(ui);
+    int divider_width = ui->width - ui->style.padding;
+    if (divider_width > 0) {
+        fill(ui, ui->style.panel_edge, ui->style.padding / 2, status_y(ui),
+             divider_width, 1);
+        fill(ui, ui->style.panel_edge, ui->style.padding / 2, help_y(ui),
+             divider_width, 1);
+    }
+    draw_client_frame(ui);
 
     /* Put the finished frame up in one copy. This is the whole point of the
        buffer: the window never shows a half-drawn list. */

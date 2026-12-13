@@ -35,7 +35,11 @@ const char *wifi_shell_program_quoted(void) {
 
 void wifi_shell_quote(const char *in, char *out, unsigned int size) {
     unsigned int at = 0;
-    if (size == 0) {
+    if (!out || size == 0) {
+        return;
+    }
+    if (size < 3) {
+        out[0] = '\0';
         return;
     }
     out[at++] = '\'';
@@ -55,6 +59,12 @@ void wifi_shell_quote(const char *in, char *out, unsigned int size) {
 }
 
 int wifi_shell_run(const char *command, char *out, unsigned int size) {
+    if (!command || !out || size == 0) {
+        if (out && size) {
+            out[0] = '\0';
+        }
+        return 127;
+    }
     /* Room for the longest command a caller can build, plus the " 2>&1" added
        below, so the command that reaches the shell is the whole command. */
     char line[WIFI_TEXT * 20];

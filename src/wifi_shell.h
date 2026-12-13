@@ -33,7 +33,7 @@ const char *wifi_shell_program_quoted(void);
 int wifi_shell_run(const char *command, char *out, unsigned int size);
 
 /* Quote one argument so the shell passes it through whole, with a single quote
-   inside it handled. `out` should be about twice the text plus a few. */
+   inside it handled. `out` should fit four times the input plus three bytes. */
 void wifi_shell_quote(const char *in, char *out, unsigned int size);
 
 /* Copy the next terse field of `line` into `out`, and return a pointer to the

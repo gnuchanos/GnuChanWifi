@@ -677,6 +677,13 @@ int wifi_ui_run(WifiUi *ui) {
             handle_click(ui, &event.xbutton);
             break;
         case MotionNotify:
+            while (XPending(ui->display)) {
+                XEvent next;
+                XPeekEvent(ui->display, &next);
+                if (next.type != MotionNotify || next.xmotion.window != event.xmotion.window) break;
+                XNextEvent(ui->display, &next);
+                event = next;
+            }
             handle_motion(ui, &event.xmotion);
             break;
         case Expose:
